@@ -53,14 +53,11 @@ vishalakshi-mcp = "vishalakshi.mcp:main"
 [project.entry-points.pyskills]
 vishalakshi = "vishalakshi.skill"
 
+[project.entry-points.fastship]
+vishalakshi = "vishalakshi._modidx:d"
 [project.urls]
 Repository = "https://github.com/vedicreader/vishalakshi"
 Documentation = "https://vedicreader.github.io/vishalakshi/"
-
-[project.entry-points.nbdev]
-vishalakshi = "vishalakshi._modidx:d"
-
-[tool.nbdev]
 
 [tool.hatch.build.targets.wheel]
 packages = ["vishalakshi"]
@@ -71,13 +68,22 @@ include = ["/vishalakshi", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "vishalakshi/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "vishalakshi"
+site-url = "https://vedicreader.github.io/vishalakshi"
+description = "one vault for everything you read: web, papers, video, files and code, searchable together and answerable by a local or hosted model"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
     "ai-edge-litert",
     "diskcache>=5.6.3",
     "huggingface-hub",
     "ipykernel>=7.3.0",
-    "nbdev>=3.3.4",
+    "fastship>=0.1.56",
     "notebook>=7.6.1",
     "onnxruntime",
     "rishi[all]>=0.1.70",
